@@ -58,14 +58,18 @@ jobs:
         id: plan
         run: |
           terraform init -input=false
-          terraform plan -no-color -input=false > plan.txt 2>&1 || true
-          cat plan.txt
+          terraform plan -no-color input=false > "$GITHUB_WORKSPACE/plan.txt" 2>&1 || true
+          cat "$GITHUB_WORKSPACE/plan.txt"
       - name: comment on PR
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
-            const plan = fs.readFileSync('d6-env/envs/dev/plan.txt', 'utf8');
+            const path = require('path');
+            const file = path.join(process.env.GITHUB_WORKSPACE, 'plan.txt');
+            const plan = fs.existsSync(file)
+              ? fs.readFileSync(file, 'utf8')
+              : 'plan 결과 파일이 없습니다. Actions의 plan 단계 로그를 확인하세요.';
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
