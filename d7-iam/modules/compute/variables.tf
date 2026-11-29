@@ -24,5 +24,5 @@ variable "asg_desired" {
   default = 2
 }
 variable "secret_arn" {
-  type    = string
+  type = string
 }

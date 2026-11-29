@@ -10,5 +10,5 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "hello" {
-  bucket = "sohyun-tf-hello-1234"  # 전역 유니크해야 함
+  bucket = "sohyun-tf-hello-1234" # 전역 유니크해야 함
 }
