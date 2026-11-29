@@ -21,7 +21,7 @@ jobs:
         run: terraform fmt -check -recursive
       - name: validate
         run: |
-          for d in envs/dev envs/prod; do
+          for d in d8-ci/envs/dev d8-ci/envs/prod; do
             (cd "$d" && terraform init -backend=false && terraform validate)
           done
       - uses: terraform-linters/setup-tflint@v4
