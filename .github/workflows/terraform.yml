@@ -21,7 +21,7 @@ jobs:
         run: terraform fmt -check -recursive
       - name: validate
         run: |
-          for d in d8-ci/envs/dev d8-ci/envs/prod; do
+          for d in d7-iam/envs/dev d7-iam/envs/prod; do
             (cd "$d" && terraform init -backend=false && terraform validate)
           done
       - uses: terraform-linters/setup-tflint@v4
@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: d6-env/envs/dev
+        working-directory: d7-iam/envs/dev
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3

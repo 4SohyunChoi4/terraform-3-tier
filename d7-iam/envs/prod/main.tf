@@ -48,6 +48,7 @@ module "compute" {
   private_subnet_ids = module.network.private_subnet_ids
   instance_type      = var.instance_type
   asg_desired        = var.asg_desired
+  secret_arn         = module.database.db_secret_arn
 }
 
 module "database" {
