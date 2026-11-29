@@ -15,13 +15,13 @@ variable "app_sg_id" {
 }
 
 variable "db_instance_class" {
-    type = string
+  type = string
 }
 
 variable "backup_retention_period" {
-    type = number
+  type = number
 }
 
 variable "multi_az" {
-    type = bool
+  type = bool
 }
